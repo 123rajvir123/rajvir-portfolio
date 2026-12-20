@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Design tokens — "Prism Studio" visual identity
+   Dark and light palettes are exposed to Tailwind via @theme inline so every
+   utility (bg-bg, text-ink, text-muted, border-line, etc.) follows the theme.
+   ========================================================================== */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-card: var(--card);
+  --color-elevated: var(--elevated);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-highlight: var(--highlight);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Outfit', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-glow: 0 0 0 1px rgba(var(--accent-rgb), 0.18), 0 24px 70px -36px rgba(var(--accent-rgb), 0.65);
+}
+
+/* ------------------------------- Dark theme ------------------------------ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #090b16;
+  --bg-soft: #11152a;
+  --card: #171d35;
+  --elevated: #1c2342;
+  --text: #f8fafc;
+  --muted: #a1a1aa;
+
+  --accent: #a78bfa;
+  --accent-rgb: 167, 139, 250;
+  --accent-2: #38bdf8;
+  --accent-2-rgb: 56, 189, 248;
+  /* Readable accent on dark surfaces (used for small text such as the hero role). */
+  --accent-2-text: #38bdf8;
+  --highlight: #f472b6;
+  --highlight-rgb: 244, 114, 182;
+
+  --line: rgba(167, 139, 250, 0.16);
+  --line-strong: rgba(167, 139, 250, 0.34);
+  --line-soft: rgba(248, 250, 252, 0.07);
+
+  --glass: rgba(23, 29, 53, 0.62);
+  --glass-strong: rgba(13, 17, 35, 0.9);
+  --glass-highlight: rgba(255, 255, 255, 0.07);
+  --input-bg: rgba(9, 11, 22, 0.56);
+  --input-bg-focus: rgba(9, 11, 22, 0.82);
+  --chip-bg: rgba(167, 139, 250, 0.09);
+  --chip-border: rgba(167, 139, 250, 0.2);
+  --inset-highlight: rgba(255, 255, 255, 0.06);
+
+  --shadow-color: 2, 4, 14;
+  --shadow-card: 0 24px 70px -36px rgba(var(--shadow-color), 0.85);
+  --shadow-float: 0 30px 80px -30px rgba(var(--shadow-color), 0.9);
+
+  --ambient-1: rgba(139, 92, 246, 0.26);
+  --ambient-2: rgba(56, 189, 248, 0.17);
+  --ambient-3: rgba(244, 114, 182, 0.12);
+  --ambient-grid: rgba(148, 163, 214, 0.06);
+  --noise-opacity: 0.045;
+  --noise-blend: overlay;
+
+  --hero-grid-line: rgba(148, 163, 214, 0.075);
+  --orb-glow-1: rgba(139, 92, 246, 0.38);
+  --orb-glow-2: rgba(56, 189, 248, 0.28);
+  --orb-glow-3: rgba(244, 114, 182, 0.22);
+  --hero-fallback-bg: linear-gradient(145deg, rgba(23, 29, 53, 0.92), rgba(11, 15, 32, 0.82));
+  --hero-chip-bg: rgba(15, 19, 38, 0.78);
+  --hero-chip-text: #f1f5ff;
+  --grid-opacity: 1;
+
+  --cursor-glow: rgba(167, 139, 250, 0.1);
+  --cursor-ring: rgba(196, 181, 253, 0.6);
+
+  --btn-from: #6d4aff;
+  --btn-via: #5b5bf7;
+  --btn-to: #2563eb;
+  --btn-shadow: 0 16px 38px -14px rgba(91, 91, 247, 0.85);
+  --btn-shadow-hover: 0 20px 44px -12px rgba(109, 74, 255, 0.9);
+
+  --selection-bg: rgba(167, 139, 250, 0.36);
+  --selection-text: #ffffff;
+
+  --gradient-text: linear-gradient(112deg, #c4b5fd 0%, #a78bfa 34%, #38bdf8 72%, #f472b6 112%);
+  --gradient-line: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.45), rgba(56, 189, 248, 0.45), transparent);
+
+  --preview-frame-bg: linear-gradient(150deg, rgba(167, 139, 250, 0.18), rgba(56, 189, 248, 0.08) 45%, rgba(244, 114, 182, 0.12));
+  --preview-frame-border: rgba(167, 139, 250, 0.24);
+}
+
+/* ------------------------------- Light theme ----------------------------- */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f8faff;
+  --bg-soft: #eef2ff;
+  --card: #ffffff;
+  --elevated: #ffffff;
+  --text: #17172b;
+  --muted: #64748b;
+
+  --accent: #6d4aff;
+  --accent-rgb: 109, 74, 255;
+  --accent-2: #0284c7;
+  --accent-2-rgb: 2, 132, 199;
+  /* Darker sky tone so small text stays >= 4.5:1 on the light palette. */
+  --accent-2-text: #0369a1;
+  --highlight: #db2777;
+  --highlight-rgb: 219, 39, 119;
+
+  --line: rgba(109, 74, 255, 0.14);
+  --line-strong: rgba(109, 74, 255, 0.3);
+  --line-soft: rgba(23, 23, 43, 0.08);
+
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.94);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --input-bg: rgba(248, 250, 255, 0.9);
+  --input-bg-focus: #ffffff;
+  --chip-bg: rgba(109, 74, 255, 0.06);
+  --chip-border: rgba(109, 74, 255, 0.16);
+  --inset-highlight: rgba(255, 255, 255, 0.9);
+
+  --shadow-color: 76, 61, 150;
+  --shadow-card: 0 24px 64px -38px rgba(var(--shadow-color), 0.38);
+  --shadow-float: 0 32px 80px -36px rgba(var(--shadow-color), 0.42);
+
+  --ambient-1: rgba(139, 118, 255, 0.2);
+  --ambient-2: rgba(14, 165, 233, 0.13);
+  --ambient-3: rgba(236, 72, 153, 0.1);
+  --ambient-grid: rgba(76, 61, 150, 0.06);
+  --noise-opacity: 0.028;
+  --noise-blend: multiply;
+
+  --hero-grid-line: rgba(76, 61, 150, 0.075);
+  --orb-glow-1: rgba(139, 118, 255, 0.3);
+  --orb-glow-2: rgba(14, 165, 233, 0.22);
+  --orb-glow-3: rgba(236, 72, 153, 0.18);
+  --hero-fallback-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(238, 242, 255, 0.86));
+  --hero-chip-bg: rgba(255, 255, 255, 0.9);
+  --hero-chip-text: #1e1b4b;
+  --grid-opacity: 1;
+
+  --cursor-glow: rgba(109, 74, 255, 0.075);
+  --cursor-ring: rgba(109, 74, 255, 0.45);
+
+  --btn-from: #6d4aff;
+  --btn-via: #5b5bf7;
+  --btn-to: #2563eb;
+  --btn-shadow: 0 16px 36px -16px rgba(109, 74, 255, 0.75);
+  --btn-shadow-hover: 0 20px 42px -14px rgba(109, 74, 255, 0.8);
+
+  --selection-bg: rgba(109, 74, 255, 0.2);
+  --selection-text: #17172b;
+
+  --gradient-text: linear-gradient(112deg, #6d4aff 0%, #4f46e5 32%, #0284c7 70%, #db2777 108%);
+  --gradient-line: linear-gradient(90deg, transparent, rgba(109, 74, 255, 0.35), rgba(2, 132, 199, 0.35), transparent);
+
+  --preview-frame-bg: linear-gradient(150deg, rgba(109, 74, 255, 0.14), rgba(2, 132, 199, 0.08) 45%, rgba(219, 39, 119, 0.09));
+  --preview-frame-border: rgba(109, 74, 255, 0.2);
+}

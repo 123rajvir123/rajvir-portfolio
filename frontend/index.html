@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+
+    <title>Rajvir Kaur — MERN Stack Developer &amp; AI Enthusiast</title>
+    <meta
+      name="description"
+      content="Portfolio of Rajvir Kaur, a Computer Science Engineering student and MERN Stack Developer passionate about full-stack web applications, AI, and Python. Explore projects, skills, and get in touch."
+    />
+    <meta name="author" content="Rajvir Kaur" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="keywords"
+      content="Rajvir Kaur, MERN Stack Developer, Full Stack Developer, React Developer, Node.js, MongoDB, Express.js, Python, AI, Machine Learning, Software Development Internship, Portfolio"
+    />
+    <meta name="theme-color" content="#090B16" id="meta-theme-color" />
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rajvir Kaur — Portfolio" />
+    <meta property="og:title" content="Rajvir Kaur — MERN Stack Developer &amp; AI Enthusiast" />
+    <meta
+      property="og:description"
+      content="Computer Science Engineering student building thoughtful full-stack experiences with the MERN stack, Python, and AI. Open to internship opportunities."
+    />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Rajvir Kaur — MERN Stack Developer and AI &amp; Python Enthusiast portfolio preview card"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rajvir Kaur — MERN Stack Developer &amp; AI Enthusiast" />
+    <meta
+      name="twitter:description"
+      content="Computer Science Engineering student building thoughtful full-stack experiences with the MERN stack, Python, and AI."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Rajvir Kaur — MERN Stack Developer and AI &amp; Python Enthusiast portfolio preview card"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply the saved theme before first paint to avoid a flash of the wrong theme. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('rajvir-portfolio-theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#F8FAFF' : '#090B16');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Rajvir Kaur",
+        "jobTitle": "MERN Stack Developer",
+        "description": "Computer Science Engineering student, MERN Stack Developer, and AI & Python enthusiast.",
+        "address": { "@type": "PostalAddress", "addressCountry": "IN" },
+        "knowsAbout": [
+          "MongoDB",
+          "Express.js",
+          "React.js",
+          "Node.js",
+          "JavaScript",
+          "Python",
+          "Artificial Intelligence",
+          "Machine Learning",
+          "Data Structures and Algorithms"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 2rem; font-family: sans-serif; text-align: center">
+        Rajvir Kaur's portfolio needs JavaScript enabled to display interactive content.
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
