@@ -30,7 +30,7 @@ export default function Loader() {
         </motion.div>
         <div className="loader__identity">
           <span className="loader__name">Rajvir Kaur</span>
-          <span className="loader__role">MERN Stack Developer</span>
+          <span className="loader__role">Software Developer</span>
         </div>
         <div className="loader__bar" aria-hidden="true">
           <motion.span
@@ -44,3 +44,4 @@ export default function Loader() {
     </motion.div>
   );
 }
+

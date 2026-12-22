@@ -3,10 +3,10 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowUpRight,
   BrainCircuit,
+  ChartNoAxesCombined,
+  Code2,
   Cpu,
-  Database,
-  LayoutDashboard,
-  Server,
+  Layers,
   SlidersHorizontal,
   Wrench,
 } from 'lucide-react';
@@ -17,20 +17,20 @@ import { coreCS, skillCategories } from '../data/skills.js';
 import { EASE_OUT } from '../utils/motion.js';
 
 const CATEGORY_ICONS = {
-  layout: LayoutDashboard,
-  server: Server,
-  database: Database,
+  code: Code2,
+  layers: Layers,
+  chart: ChartNoAxesCombined,
   brain: BrainCircuit,
   wrench: Wrench,
   cpu: Cpu,
 };
 
 const CARD_COLUMNS = {
-  frontend: 7,
-  backend: 5,
-  database: 4,
-  'programming-ai': 8,
-  tools: 12,
+  languages: 5,
+  fullstack: 7,
+  'data-science': 4,
+  'ai-vision': 4,
+  tools: 4,
 };
 
 export default function Skills() {
@@ -47,7 +47,7 @@ export default function Skills() {
       { id: 'all', label: 'All', count: skillCategories.length },
       ...skillCategories.map((category) => ({
         id: category.id,
-        label: category.shortTitle,
+        label: category.title,
         count: category.skills.length,
       })),
     ],
@@ -69,10 +69,10 @@ export default function Skills() {
           title={
             <>
               A toolkit built for{' '}
-              <span className="text-gradient">full-stack thinking.</span>
+              <span className="text-gradient">full-stack, data-driven thinking.</span>
             </>
           }
-          description={`From interfaces and APIs to databases, Python, and AI fundamentals — these are the ${totalSkills} technologies I build with. Grouped by discipline, with no arbitrary proficiency percentages.`}
+          description={`From full-stack web development to Python, data science, and computer vision — these are the ${totalSkills} technologies I work with. Grouped by discipline, with no arbitrary proficiency percentages.`}
         />
 
         <Reveal className="skill-filter-bar" y={18}>
@@ -102,7 +102,7 @@ export default function Skills() {
         <div className="skills-grid">
           <AnimatePresence mode="popLayout" initial={false}>
             {visibleCategories.map((category) => {
-              const CategoryIcon = CATEGORY_ICONS[category.icon] || LayoutDashboard;
+              const CategoryIcon = CATEGORY_ICONS[category.icon] || Layers;
               const filtered = activeFilter !== 'all';
               const columns = filtered ? 12 : CARD_COLUMNS[category.id] || 12;
               const listClass = filtered
@@ -214,3 +214,4 @@ export default function Skills() {
     </section>
   );
 }
+

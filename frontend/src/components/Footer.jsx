@@ -10,7 +10,8 @@ export default function Footer() {
   const year = new Date().getFullYear();
   const { addToast } = useToast();
   const reduceMotion = useReducedMotion();
-  const emailConfigured = hasEmail(portfolio.email);
+  const { contactDetails } = portfolio;
+  const emailConfigured = hasEmail(contactDetails.email);
 
   return (
     <footer className="site-footer" aria-labelledby="footer-title">
@@ -32,8 +33,8 @@ export default function Footer() {
                 <span className="sr-only">— back to top</span>
               </a>
               <h2 id="footer-title" className="footer-brand__tagline">
-                Building thoughtful full-stack experiences with the MERN stack, Python, and a
-                little AI curiosity.
+                Building thoughtful full-stack experiences with the MERN stack, Python, and
+                data-driven ideas.
               </h2>
               <p className="footer-brand__role">{portfolio.role}</p>
               <div className="footer-socials">
@@ -64,11 +65,11 @@ export default function Footer() {
 
               {emailConfigured ? (
                 <a
-                  href={`mailto:${portfolio.email.trim()}`}
+                  href={`mailto:${contactDetails.email.trim()}`}
                   className="footer-email"
                 >
                   <Mail size={15} aria-hidden="true" />
-                  <span>{portfolio.email}</span>
+                  <span>{contactDetails.email.trim()}</span>
                 </a>
               ) : (
                 <button
@@ -112,3 +113,4 @@ export default function Footer() {
     </footer>
   );
 }
+

@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { ArrowUpRight, GraduationCap, Layers, MapPin, Puzzle, Sparkles, Terminal } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ChartNoAxesCombined,
+  GraduationCap,
+  Layers,
+  MapPin,
+  Puzzle,
+  Sparkles,
+  Terminal,
+} from 'lucide-react';
 import SectionHeading from './SectionHeading.jsx';
 import Reveal from './Reveal.jsx';
 import TiltCard from './TiltCard.jsx';
@@ -7,7 +16,7 @@ import { portfolio } from '../data/portfolio.js';
 
 const HIGHLIGHT_ICONS = {
   layers: Layers,
-  sparkles: Sparkles,
+  chart: ChartNoAxesCombined,
   puzzle: Puzzle,
 };
 
@@ -43,7 +52,7 @@ function ProfileAvatar() {
             <Terminal size={12} aria-hidden="true" />
             MERN
           </span>
-          <span className="about-avatar__tag about-avatar__tag--right">AI</span>
+          <span className="about-avatar__tag about-avatar__tag--right">DS</span>
           <span className="about-avatar__tag about-avatar__tag--bottom">&lt;/&gt;</span>
         </div>
       )}
@@ -67,7 +76,7 @@ export default function About() {
               <span className="text-gradient">clean, useful software.</span>
             </>
           }
-          description="A Computer Science Engineering student who enjoys building full-stack experiences, exploring AI, and solving real problems with code."
+          description="A final-year Computer Science Engineering student who enjoys building full-stack experiences, exploring data science and computer vision, and solving real problems with code."
         />
 
         <div className="about-grid">
@@ -147,6 +156,16 @@ export default function About() {
                   </div>
                   <h3>{highlight.title}</h3>
                   <p>{highlight.description}</p>
+                  {highlight.tags?.length ? (
+                    <ul
+                      className="about-highlight__tags"
+                      aria-label={`${highlight.title} tools and topics`}
+                    >
+                      {highlight.tags.map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                  ) : null}
                   <span className="about-highlight__line" aria-hidden="true" />
                 </TiltCard>
               </Reveal>
@@ -157,3 +176,4 @@ export default function About() {
     </section>
   );
 }
+

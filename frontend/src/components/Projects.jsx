@@ -36,7 +36,7 @@ export default function Projects() {
               <span className="text-gradient">works in progress.</span>
             </>
           }
-          description="A closer look at the projects I've been shaping — with clear labels for what is complete, what is experimental, and what is still being planned."
+          description="A closer look at four projects across full-stack development, data science, computer vision, and sustainable tech — with clear labels for what is complete, experimental, or still being planned."
         />
 
         <div className="projects-list">

@@ -10,6 +10,7 @@ import {
   Mail,
   MapPin,
   Send,
+  Smartphone,
   Tag,
   TriangleAlert,
   UserRound,
@@ -19,7 +20,14 @@ import Reveal from './Reveal.jsx';
 import { portfolio } from '../data/portfolio.js';
 import { useToast } from '../context/ToastContext.jsx';
 import { sendContactMessage } from '../services/api.js';
-import { hasEmail, hasUrl, notifyNotConfigured } from '../utils/links.js';
+import {
+  displayUrl,
+  hasEmail,
+  hasPhone,
+  hasUrl,
+  notifyNotConfigured,
+  telHref,
+} from '../utils/links.js';
 import { EASE_OUT } from '../utils/motion.js';
 import { CONTACT_LIMITS, validateContactForm, validateField } from '../utils/validators.js';
 
@@ -135,9 +143,11 @@ export default function Contact() {
   const [serverError, setServerError] = useState('');
   const [lastMessage, setLastMessage] = useState('');
 
-  const emailConfigured = hasEmail(portfolio.email);
-  const githubConfigured = hasUrl(portfolio.socials.github);
-  const linkedinConfigured = hasUrl(portfolio.socials.linkedin);
+  const { contactDetails } = portfolio;
+  const emailConfigured = hasEmail(contactDetails.email);
+  const phoneConfigured = hasPhone(contactDetails.phone);
+  const githubConfigured = hasUrl(contactDetails.github);
+  const linkedinConfigured = hasUrl(contactDetails.linkedin);
 
   useEffect(
     () => () => {
@@ -268,19 +278,31 @@ export default function Contact() {
       label: 'Email',
       icon: Mail,
       configured: emailConfigured,
-      value: emailConfigured ? portfolio.email : 'Email address to be added',
+      value: emailConfigured ? contactDetails.email.trim() : 'Email address to be added',
       placeholder: 'Email address to be added',
-      href: emailConfigured ? `mailto:${portfolio.email.trim()}` : null,
+      href: emailConfigured ? `mailto:${contactDetails.email.trim()}` : null,
       toastLabel: 'Email address',
+    },
+    {
+      key: 'phone',
+      label: 'Mobile',
+      icon: Smartphone,
+      configured: phoneConfigured,
+      value: phoneConfigured ? contactDetails.phone.trim() : 'Mobile number to be added',
+      placeholder: 'Mobile number to be added',
+      href: phoneConfigured ? telHref(contactDetails.phone) : null,
+      toastLabel: 'Mobile number',
     },
     {
       key: 'linkedin',
       label: 'LinkedIn',
       icon: FaLinkedinIn,
       configured: linkedinConfigured,
-      value: linkedinConfigured ? 'Connect on LinkedIn' : 'LinkedIn profile to be added',
+      value: linkedinConfigured
+        ? displayUrl(contactDetails.linkedin)
+        : 'LinkedIn profile to be added',
       placeholder: 'LinkedIn profile to be added',
-      href: linkedinConfigured ? portfolio.socials.linkedin.trim() : null,
+      href: linkedinConfigured ? contactDetails.linkedin.trim() : null,
       external: true,
       toastLabel: 'LinkedIn profile',
     },
@@ -289,9 +311,11 @@ export default function Contact() {
       label: 'GitHub',
       icon: FaGithub,
       configured: githubConfigured,
-      value: githubConfigured ? 'Explore repositories on GitHub' : 'GitHub profile to be added',
+      value: githubConfigured
+        ? displayUrl(contactDetails.github)
+        : 'GitHub profile to be added',
       placeholder: 'GitHub profile to be added',
-      href: githubConfigured ? portfolio.socials.github.trim() : null,
+      href: githubConfigured ? contactDetails.github.trim() : null,
       external: true,
       toastLabel: 'GitHub profile',
     },
@@ -347,7 +371,11 @@ export default function Contact() {
                     </span>
                     {channel.configured && !channel.static ? (
                       <span className="contact-channel__tag" aria-hidden="true">
-                        {channel.key === 'email' ? 'Email' : 'Open'}
+                        {channel.key === 'email'
+                          ? 'Email'
+                          : channel.key === 'phone'
+                            ? 'Call'
+                            : 'Open'}
                       </span>
                     ) : null}
                     {!channel.static ? (
@@ -584,3 +612,4 @@ export default function Contact() {
     </section>
   );
 }
+

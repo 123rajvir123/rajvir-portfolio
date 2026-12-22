@@ -8,14 +8,14 @@ const SOCIALS = [
     key: 'github',
     label: 'GitHub',
     Icon: FaGithub,
-    url: portfolio.socials.github,
+    url: portfolio.contactDetails.github,
     iconSize: 18,
   },
   {
     key: 'linkedin',
     label: 'LinkedIn',
     Icon: FaLinkedinIn,
-    url: portfolio.socials.linkedin,
+    url: portfolio.contactDetails.linkedin,
     iconSize: 16,
   },
 ];
@@ -59,3 +59,4 @@ export default function SocialLinks({ className = '', size = 'md' }) {
     </div>
   );
 }
+

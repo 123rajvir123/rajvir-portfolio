@@ -1,25 +1,24 @@
 /**
  * Central configuration for Rajvir Kaur's portfolio.
  *
- * Fields left as empty strings ("") are intentional configurable placeholders.
- * The UI displays a clear fallback and never invents links, dates, or credentials.
- * Replace the placeholders with verified information before deploying.
+ * Contact values wrapped in square brackets (for example "[MY_EMAIL]") are
+ * intentional placeholders. They are treated as "not configured" by the UI,
+ * which shows a clear pending state instead of creating a broken or invented
+ * link. Replace each placeholder with verified information before deploying.
  */
 export const portfolio = {
   name: 'Rajvir Kaur',
   shortName: 'Rajvir',
   initials: 'RK',
-  role: 'MERN Stack Developer | AI & Python Enthusiast',
-  profession: 'Computer Science Engineering Student',
-  availability: 'Open to Internship Opportunities',
+  role: 'Software Developer | MERN Stack & Python',
+  profession: 'Final-Year Computer Science Engineering Student',
+  availability: 'Open to Internships & Entry-Level Roles',
   careerGoal:
-    'Seeking Software Development Internships and Full-Stack Developer Opportunities.',
+    'Seeking Software Development Internships and Entry-Level Full-Stack Developer Opportunities.',
   location: 'India',
-  email: '', // e.g. "rajvir@example.com" — add your real email address
-  phone: '', // optional, e.g. "+91 ..."
   intro:
-    'I am a Computer Science Engineering student passionate about building modern web applications and intelligent digital solutions. I enjoy working with the MERN stack, exploring Artificial Intelligence, and solving real-world problems through technology. I believe in continuous learning, practical implementation, and creating applications that provide meaningful user experiences.',
-  heroRoles: ['MERN Stack Developer', 'AI & Python Enthusiast', 'Full Stack Developer'],
+    "I'm a Software Developer with hands-on experience in building full-stack web applications using the MERN stack and developing Python-based solutions using various libraries, APIs, and Computer Vision techniques. I enjoy solving real-world problems through technology and am currently expanding my knowledge of Data Science and data-driven applications.",
+  heroRoles: ['Software Developer', 'MERN Stack Developer', 'Python & Data Science'],
   resume: {
     // Replace the placeholder PDF in frontend/public/resume/ with your final resume
     // and update this URL (or set it to an external hosted resume link).
@@ -28,15 +27,23 @@ export const portfolio = {
     label: 'Download Resume',
   },
   profileImage: '', // optional path/URL, e.g. "/images/rajvir.jpg". A designed 3D-style avatar is shown when empty.
-  socials: {
-    github: '', // e.g. "https://github.com/your-username"
-    linkedin: '', // e.g. "https://www.linkedin.com/in/your-profile"
+  /**
+   * Single source of truth for all contact and profile links.
+   * Email uses mailto:, phone uses tel:, and GitHub / LinkedIn / LeetCode open
+   * in a new tab. Placeholder values render as clearly labelled pending states.
+   */
+  contactDetails: {
+    email: 'rajvirkaursallan150@gmail.com', 
+    phone: '8360917782', 
+    github: 'https://github.com/123rajvir123',
+    linkedin: 'https://www.linkedin.com/in/rajvir-kaur-1ba81a365/',
+    leetcode: 'https://leetcode.com/u/rajvirkaur_/', 
   },
   about: {
     paragraphs: [
-      "Hello! I'm Rajvir Kaur, a Computer Science Engineering student who enjoys turning ideas into clean, reliable, and meaningful digital products. My core focus is full-stack development with the MERN stack — from designing intuitive interfaces in React to building REST APIs with Node.js and Express, and modelling data in MongoDB.",
+      "Hello! I'm Rajvir Kaur, a final-year Computer Science Engineering student who enjoys turning ideas into clean, reliable, and meaningful digital products. My core focus is full-stack development with the MERN stack — from designing intuitive interfaces in React to building REST APIs with Node.js and Express, and modelling data in MongoDB.",
       'My approach to problem-solving is simple: understand the problem deeply, break it into smaller pieces, and iterate toward a solution that is practical and easy to maintain. I care about clean code, thoughtful user experience, and learning why something works — not just making it work.',
-      "Beyond the web, I'm fascinated by Artificial Intelligence and Python. I enjoy exploring machine learning fundamentals and integrating generative AI APIs into real applications, like my AI chatbot with weather integration. I'm always learning, experimenting, and looking for opportunities to grow as a developer.",
+      "Alongside web development, I build Python-based solutions and am expanding my knowledge of Data Science. I enjoy working with libraries like NumPy, Pandas, Matplotlib, and Scikit-learn to analyse data, visualise trends, and create data-driven applications, while also exploring Computer Vision techniques such as facial and eye-pattern detection.",
     ],
     highlights: [
       {
@@ -47,11 +54,20 @@ export const portfolio = {
           'Building end-to-end web experiences with React, Node.js, Express, and MongoDB.',
       },
       {
-        id: 'ai',
-        icon: 'sparkles',
-        title: 'AI & Machine Learning',
+        id: 'data-science',
+        icon: 'chart',
+        title: 'Data Science',
         description:
-          'Exploring Python, ML fundamentals, and practical generative AI integrations.',
+          'Turning raw data into clear insights and practical models using Python and its data science ecosystem.',
+        tags: [
+          'Python',
+          'NumPy',
+          'Pandas',
+          'Matplotlib',
+          'Scikit-learn',
+          'Data Analysis',
+          'Data Visualization',
+        ],
       },
       {
         id: 'problem-solving',
@@ -68,16 +84,16 @@ export const portfolio = {
     ],
   },
   /**
-   * Education, industrial training, achievements and contact copy are configured
-   * from the supplied brief. Empty fields render as labelled placeholders.
+   * Education and industrial training details supplied so far. Empty fields
+   * render as labelled placeholders instead of guessed values.
    */
   education: [
     {
       id: 'cse-degree',
       degree: 'Computer Science Engineering',
-      institution: '', // Add your college / university name
-      location: '', // optional
-      duration: '', // Add duration, e.g. "2023 — 2027"
+      institution:  'I.K.GUJRAL PUNJAB TECHNICAL UNIVERSITY,KAPURTHALA',
+      location: 'kapurthala,punjab', 
+      duration: '2023-2027', // Add duration, e.g. "2023 — 2027"
       description:
         'Building strong foundations in programming, data structures, algorithms, databases, operating systems, and computer networks.',
       coursework: ['Data Structures & Algorithms', 'DBMS', 'Operating Systems', 'Computer Networks'],
@@ -86,10 +102,10 @@ export const portfolio = {
   training: [
     {
       id: 'core-systems-mern',
-      organization: 'Core Systems',
+      organization: 'The Core Systems',
       title: 'MERN Stack Development',
       type: 'Industrial Training',
-      duration: '', // Add training duration
+      duration: 'June2025-August2025', 
       description:
         'Hands-on industrial training focused on full-stack web development with MongoDB, Express.js, React.js, and Node.js.',
       practicalWork: {
@@ -99,91 +115,38 @@ export const portfolio = {
       },
     },
   ],
-  achievements: [
-    {
-      id: 'dsa',
-      icon: 'code',
-      title: 'Coding & DSA Practice',
+  /**
+   * Achievement categories. Only verified links are rendered as real anchors;
+   * no problem counts, contribution totals, or certificate details are invented.
+   * Certificates live in src/data/certificates.js.
+   */
+  achievements: {
+    leetcode: {
+      kicker: 'Coding Profile',
+      title: 'LeetCode & DSA',
       description:
-        'Strengthening problem-solving fundamentals across arrays, trees, graphs, dynamic programming, and more.',
-      value: '', // Add a verified count, e.g. "150+"
-      valueLabel: 'Problems solved',
-      note: 'Add a verified coding profile and real practice statistics here.',
-      link: '', // e.g. "https://leetcode.com/u/your-handle"
-      linkLabel: 'View coding profile',
+        'Practising data structures and algorithms to strengthen problem-solving fundamentals — arrays, trees, graphs, dynamic programming, and more.',
+      tags: ['Data Structures', 'Algorithms', 'Problem Solving'],
+      linkLabel: 'View LeetCode Profile',
     },
-    {
-      id: 'github',
-      icon: 'github',
+    github: {
+      kicker: 'Open Source & Projects',
       title: 'GitHub Contributions',
       description:
-        'Sharing projects, experiments, and learning work through version control and collaborative workflows.',
-      value: '', // Connect verified GitHub data before adding a number
-      valueLabel: 'Contributions',
-      note: 'Contribution stats will be displayed once a GitHub profile is linked.',
-      link: '', // e.g. "https://github.com/your-username"
-      linkLabel: 'View GitHub',
+        'Sharing projects, experiments, and learning work through version control, repositories, and collaborative workflows.',
+      tags: ['Repositories', 'Version Control', 'Collaboration'],
+      linkLabel: 'View GitHub Profile',
     },
-    {
-      id: 'learning',
-      icon: 'book',
-      title: 'Technical Learning',
-      description:
-        'Continuously exploring modern web architecture, Python, machine learning basics, and generative AI APIs.',
-      value: '6',
-      valueLabel: 'Skill domains',
-      note: 'Frontend, backend, databases, programming & AI, tools, and core CS.',
-      link: '',
-      linkLabel: '',
-    },
-    {
-      id: 'projects',
-      icon: 'rocket',
-      title: 'Development Projects',
-      description:
-        'Turning concepts into practical builds — from an AI chatbot and stock dashboard to an e-waste management concept.',
-      value: '3',
-      valueLabel: 'Featured builds',
-      note: 'Two project showcases and one concept currently in progress.',
-      link: '',
-      linkLabel: '',
-    },
-    {
-      id: 'certifications',
-      icon: 'award',
+    certifications: {
       title: 'Certifications',
       description:
-        'A dedicated space for verified courses and certifications as they are completed.',
-      value: '', // Add only verified certifications
-      valueLabel: 'Verified certificates',
-      note: 'No verified certifications added yet. Add completed ones with credential links.',
-      link: '',
-      linkLabel: '',
+        'Verified courses and certifications, each shown with its issuing organization, optional issue date, and a preview of the certificate.',
     },
-  ],
-  /** Clearly labelled slots for milestones that are not available yet. */
-  futureAdditions: [
-    {
-      title: 'Certifications showcase',
-      description: 'Verified certificates with issuing organisation, date, and credential link.',
-    },
-    {
-      title: 'Coding profile stats',
-      description: 'Real problem counts and contest history from verified profiles.',
-    },
-    {
-      title: 'Open-source contributions',
-      description: 'Merged pull requests, issues, and community work.',
-    },
-    {
-      title: 'Hackathons & awards',
-      description: 'Participation certificates and recognitions, added only when verified.',
-    },
-  ],
+  },
   contact: {
     heading: "Have a Project in Mind? Let's Connect.",
     description:
-      "I'm open to internship opportunities, full-stack development roles, and collaborative projects. Have an idea, a role, or just want to talk tech? Drop a message and I'll get back to you.",
+      "I'm open to software development internships, entry-level full-stack roles, and collaborative projects. Have an idea, a role, or just want to talk tech? Drop a message and I'll get back to you.",
     responseNote: "I'll get back to you as soon as I can.",
   },
 };
@@ -196,3 +159,4 @@ export const navLinks = [
   { id: 'journey', label: 'Journey' },
   { id: 'contact', label: 'Contact' },
 ];
+

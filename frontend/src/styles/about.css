@@ -450,6 +450,25 @@
     color: var(--muted);
   }
 
+  .about-highlight__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .about-highlight__tags li {
+    padding: 0.26rem 0.55rem;
+    border-radius: 8px;
+    border: 1px solid rgba(var(--accent-2-rgb), 0.22);
+    background: rgba(var(--accent-2-rgb), 0.08);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.61rem;
+    font-weight: 500;
+    line-height: 1.45;
+    white-space: nowrap;
+  }
+
   .about-highlight__line {
     display: block;
     width: 100%;
@@ -497,3 +516,4 @@
     }
   }
 }
+

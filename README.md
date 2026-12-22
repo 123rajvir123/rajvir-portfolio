@@ -1,9 +1,9 @@
 # Rajvir Kaur — Portfolio
 
-A premium, futuristic portfolio for **Rajvir Kaur** — MERN Stack Developer | AI & Python Enthusiast.  
+A premium, futuristic portfolio for **Rajvir Kaur** — Software Developer | MERN Stack & Python.  
 Built as a full MERN application: a React 19 + Vite frontend with a lazy Three.js hero scene, and an Express 5 + MongoDB contact API that really stores messages.
 
-> **Honesty first:** personal details that were not supplied (email, social URLs, project links, education institution/dates, verified achievements, certifications, resume) are deliberately left as **clearly labelled placeholders**. Nothing is invented, and the UI never pretends a missing link works.
+> **Honesty first:** personal details that were not supplied (real email, mobile number, LinkedIn URL, LeetCode profile URL, project repository/demo URLs, education institution/dates, certificates, final resume) are deliberately left as **clearly labelled placeholders**. Nothing is invented, and the UI never pretends a missing link works.
 
 ---
 
@@ -15,18 +15,19 @@ Built as a full MERN application: a React 19 + Vite frontend with a lazy Three.j
 - **Themes** — persisted in `localStorage` under `rajvir-portfolio-theme`, applied before first paint (no flash), with an inline-blocking-free theme toggle and `ThemeContext`.
 - **Sticky navigation** — active-section pill driven by a scroll-spy hook, scroll-progress bar, accessible mobile menu with focus trap, `Escape` to close, scroll lock, and focus restoration.
 - **Sections**
-  1. Hero — availability badge, "Hi, I'm Rajvir Kaur.", rotating roles, CTAs, social buttons, scroll indicator.
-  2. About — narrative, 3 tilt highlight cards, mindset pills.
-  3. Skills — filterable category dashboard plus a dedicated **Core CS** panel with no fake percentages.
-  4. Projects — 3 featured project cards with custom SVG/CSS visuals, honest status labels, feature list, and links.
+  1. Hero — availability badge, "Hi, I'm Rajvir Kaur.", rotating roles (Software Developer / MERN Stack Developer / Python & Data Science), the Software Developer introduction, CTAs, GitHub + LinkedIn social buttons, scroll indicator.
+  2. About — narrative, 3 tilt highlight cards (**Full Stack Development**, **Data Science** with Python / NumPy / Pandas / Matplotlib / Scikit-learn / Data Analysis / Data Visualization tags, **Problem Solving**), mindset pills.
+  3. Skills — filterable category dashboard with five categories (**Programming Languages**, **Full Stack Development**, **Python & Data Science**, **AI & Computer Vision**, **Development Tools**) plus a dedicated **Core CS** panel with no fake percentages.
+  4. Projects — 4 featured project cards (AI Chatbot with Weather Integration, Stock Prediction Dashboard, Sleep / Face Detection, TRAVST – E-Waste Management Platform) with custom SVG/CSS visuals, honest status labels, feature lists, technology tags, `GitHub Repository` + `Live Demo` buttons, and safe external links.
   5. Journey — education & industrial training timeline.
-  6. Achievements — verified numbers only; empty values render as labelled "to be added" slots.
-  7. Contact — working form + channels + availability card.
-  8. Footer — brand, navigation, dynamic year, back-to-top.
-- **Project index** — "View All Projects" opens the built-in accessible modal (focus trap, `Escape`, scroll lock, focus restore) unless `allProjectsUrl` is configured.
+  6. Achievements — three categories: **LeetCode & DSA** profile card, **GitHub Contributions** card, and a reusable **Certifications** showcase (`Certifications.jsx` + `src/data/certificates.js`) with image preview, click-to-enlarge modal, PDF viewing, and an honest empty state until real certificates are added.
+  7. Contact — working form + Email / Mobile / LinkedIn / GitHub / Location channels + availability card.
+  8. Footer — brand, navigation, email, social icons, dynamic year, back-to-top.
+- **Project archive** — "View All Projects" links to <https://github.com/123rajvir123?tab=repositories> in a new tab (`rel="noopener noreferrer"`), and the built-in project-index modal remains as a fallback if `allProjectsUrl` is ever cleared.
+- **Centralized links** — all contact/social/LeetCode values live in `portfolio.contactDetails`; `src/utils/links.js` validates URLs, email and phone, builds `mailto:` / `tel:` hrefs, and rejects bracket placeholders.
 - **Loading & error states** — branded boot loader (instant dismissal under reduced motion), skeleton/spinner progress on submit, inline field errors, error banner, and toasts.
 - **Motion & ambient extras** — Framer Motion reveals, scroll progress, canvas ambient particles, reduced-motion support throughout.
-- **SEO & metadata** — descriptive title/meta, Open Graph + Twitter cards with generated `og-image.png` (1200×630), `robots.txt`, web manifest, SVG favicon, JSON-LD `Person` schema.
+- **SEO & metadata** — descriptive title/meta for Software Developer | MERN Stack & Python, Open Graph + Twitter cards with generated `og-image.png` (1200×630), `robots.txt`, web manifest, SVG favicon, JSON-LD `Person` schema.
 - **Accessibility** — semantic landmarks, skip link, visible focus styles, labelled controls, `aria-current`, `aria-pressed`, error announcements, keyboard-operable menu/modal, AA contrast, zero axe-core violations in the tested states.
 
 ### Backend (`backend/`)
@@ -88,15 +89,17 @@ Built as a full MERN application: a React 19 + Vite frontend with a lazy Three.j
     │   ├── site.webmanifest
     │   └── resume/
     │       └── Rajvir-Kaur-Resume-Placeholder.pdf
+    │   # Add certificate images/PDFs under public/certificates/ when available
     └── src/
         ├── main.jsx / App.jsx
         ├── components/           # Navbar, Hero, HeroVisual, HeroFallback, About,
-        │                         # Skills, Projects, ProjectLinks, ProjectIndexModal,
-        │                         # Modal, Education, Achievements, Contact, Footer,
+        │                         # Skills, SkillIcon, Projects, ProjectLinks,
+        │                         # ProjectIndexModal, ProjectVisual, Modal, Education,
+        │                         # Achievements, Certifications, Contact, Footer,
         │                         # Loader, ToastViewport, Reveal, TiltCard, …
         ├── three/HeroScene.jsx   # Lazy Three.js scene
         ├── context/              # ThemeContext, ToastContext
-        ├── data/                 # portfolio.js, projects.js, skills.js
+        ├── data/                 # portfolio.js, projects.js, skills.js, certificates.js
         ├── hooks/                # useActiveSection, useMediaQuery, useLockBodyScroll, …
         ├── services/api.js       # Contact fetch wrapper + ApiError
         ├── utils/                # validators, links, motion
@@ -318,30 +321,67 @@ curl -X POST http://localhost:5000/api/contact \
 
 ## Configuration checklist & honest placeholders
 
-Everything personal lives in two frontend data files. **Only verified information should replace a placeholder.**
+Everything personal lives in four frontend data files. **Only verified information should replace a placeholder.**
 
 ### `frontend/src/data/portfolio.js`
 
+All contact and profile links are centralized under `contactDetails`:
+
 | Item | Current state | Action |
 | --- | --- | --- |
-| `email` | `''` (empty) | Add your real email. Contact card/footer show "to be added" buttons until then. |
-| `phone` | `''` | Optional; not currently displayed as a fake number. |
-| `socials.github` / `socials.linkedin` | `''` | Add full profile URLs. Header/footer/contact render accessible placeholder buttons and toasts until then. |
-| `profileImage` | `''` | Optional path/URL for a real photo; an abstract avatar/visual is shown otherwise. |
-| `resume.url` / `resume.isPlaceholder` | `/resume/Rajvir-Kaur-Resume-Placeholder.pdf`, `true` | Replace the file in `frontend/public/resume/` with your real resume, update `url`, and set `isPlaceholder: false` (and the download filename logic if desired). The current PDF is a **clearly marked one-page placeholder** containing only supplied information. |
+| `contactDetails.email` | `'[MY_EMAIL]'` | Replace with the real email. Contact and footer show honest "to be added" buttons until then; once valid, both render `mailto:` links. |
+| `contactDetails.phone` | `'[MY_MOBILE_NUMBER]'` | Replace with the real mobile number (e.g. `+91 98765 43210`). The Contact "Mobile" channel renders a `tel:` link once valid. |
+| `contactDetails.github` | `'https://github.com/123rajvir123'` | Configured. Hero, Footer, Contact and Achievements link to it in a new tab. |
+| `contactDetails.linkedin` | `'[MY_LINKEDIN_URL]'` | Replace with the real LinkedIn profile URL. Hero and Contact show a pending button until then. |
+| `contactDetails.leetcode` | `'[MY_LEETCODE_URL]'` | Replace with the real LeetCode profile URL. The LeetCode/DSA achievement card shows a "Link pending" button until then. |
+| `intro`, `heroRoles`, `role` | Software Developer positioning with the exact requested introduction | Update only if your positioning changes. |
+| `about.highlights` | Full Stack Development, Data Science (seven requested tags), Problem Solving | Edit descriptions/tags here. |
+| `achievements.leetcode` / `.github` / `.certifications` | Category copy for the three achievement groups | Edit headings/descriptions here. |
+| `profileImage` | `''` | Optional path/URL for a real photo; a designed monogram avatar is shown otherwise. |
+| `resume.url` / `resume.isPlaceholder` | `/resume/Rajvir-Kaur-Resume-Placeholder.pdf`, `true` | Replace the file in `frontend/public/resume/` with your real resume, update `url`, and set `isPlaceholder: false`. The current PDF is a **clearly marked one-page placeholder** containing only supplied information. |
 | `education[].institution`, `.location`, `.duration` | empty | Add verified college/university details and dates. The timeline displays honest "to be added" labels. |
 | `training[].duration` | empty | Add the verified training period. |
-| `achievements[]` | Empty values/links where unverified; "Certifications" is empty by design | Add only real counts, profile links, and certificates. `futureAdditions` are explicitly labelled reserved slots. The values `6` (skill domains) and `3` (featured builds) are derived from the site's own content, not external claims. |
 | `contact.responseNote` | "I'll get back to you as soon as I can." | Adjust if you want a different response-time note. |
+
+### `frontend/src/data/skills.js`
+
+| Category | Items (as requested) |
+| --- | --- |
+| Programming Languages | Python, JavaScript, C++ |
+| Full Stack Development | MongoDB, Express.js, React.js, Node.js |
+| Python & Data Science | NumPy, Pandas, Matplotlib, Scikit-learn |
+| AI & Computer Vision | OpenCV, Computer Vision, Gemini API, API Integration |
+| Development Tools | Git, GitHub, VS Code, Jupyter Notebook / JupyterLab |
+
+Postman and duplicate/obsolete entries were removed. `coreCS` remains a separate Core Computer Science panel.
 
 ### `frontend/src/data/projects.js`
 
-| Item | Current state | Action |
+| Project | Current state | Action |
 | --- | --- | --- |
-| AI Chatbot with Weather Integration | Completed; `githubUrl`/`liveUrl` empty | Add real repo/demo URLs when available. Empty URLs render `Link pending` buttons + toast. |
+| AI Chatbot with Weather Integration | Completed; `githubUrl`/`liveUrl` empty | Add the real repository URL and, only if deployed, the live URL. Empty URLs render `Link pending` buttons + toast. |
 | Stock Prediction Dashboard | Completed; links empty; experimental/not-financial-advice disclaimer shown | Add real URLs. Keep the disclaimer visible. |
-| TRAVST – Smart E-Waste Management Platform | `in-progress`; every module/feature is labelled planned; links empty | Add URLs only when public/deployed. Do not present planned features as shipped. |
-| `allProjectsUrl` | `''` | "View All Projects" opens the built-in project-index modal. Add an external archive (e.g. GitHub repositories tab) to switch the button to a real external link. |
+| Sleep / Face Detection | Completed; links empty | Add the real repository URL and live URL only when a deployment exists. |
+| TRAVST – E-Waste Management Platform | `in-progress`; every feature is labelled planned; links empty | Add URLs only when public/deployed. Do not present planned features as shipped. |
+| `allProjectsUrl` | `https://github.com/123rajvir123?tab=repositories` | "View All Projects" opens this GitHub repositories tab in a new tab. Clear it only if you want to fall back to the built-in project-index modal. |
+
+### `frontend/src/data/certificates.js`
+
+The `certificates` array starts empty on purpose — no fake certificates or organizations are shipped. Add one object per real certificate:
+
+```js
+{
+  id: 'unique-id',
+  title: 'Certificate Title',
+  organization: 'Issuing Organization',
+  issueDate: 'Month YYYY',                        // optional
+  image: '/certificates/my-certificate.jpg',      // optional thumbnail (or image file)
+  file: '/certificates/my-certificate.pdf',       // PDF opens in a new tab; image opens the enlarged preview
+  credentialUrl: 'https://example.com/verify/...', // optional verification link
+}
+```
+
+Place certificate images/PDFs in `frontend/public/certificates/`. Images render a thumbnail with a **View Certificate** button and click-to-enlarge modal (focus trap, `Escape`, focus restore). PDFs open in a new tab via **View Certificate**. Missing files fall back to a labelled "File pending" button instead of a fake link.
 
 ### Environment & deployment
 
@@ -352,30 +392,34 @@ Everything personal lives in two frontend data files. **Only verified informatio
 
 ### Explicitly not invented
 
-No fake experience durations, institution names, dates, certifications, project URLs, social URLs, email addresses, phone numbers, or achievement statistics were added. Missing items are either hidden, labelled as placeholders, or listed under `futureAdditions`.
+No fake experience durations, institution names, dates, certificates, project URLs, LeetCode stats, contribution totals, email addresses, phone numbers, or LinkedIn URLs were added. Missing items are labelled as placeholders/pending buttons, and the only external profile links currently live are GitHub (`https://github.com/123rajvir123`) and the GitHub repositories archive.
 
 ---
 
 ## Verification performed
 
-The following was executed against the final codebase on **2026-12-20**:
+The following was executed against the final codebase on **2026-12-22**:
 
-- **Build:** `npm run build` succeeds — 3,277 modules; production output: `index.html` 4.84 kB, CSS 127.35 kB, main JS 521.21 kB, lazy `HeroScene` chunk 942.09 kB (loaded only when 3D is eligible).
-- **Backend tests:** `npm test` — **9/9 passed** with an in-memory MongoDB: health check, valid sanitized message storage, 422 field errors, missing fields rejected, max-length enforcement, malformed JSON 400, oversized payload 413, JSON 404 for unknown API routes, CORS allowed/omitted origins.
-- **Live API checks:** `GET /api/health` returned `200` with `"database":"connected"`; `POST /api/contact` returned `201` with a stored id and `"emailNotification":"skipped"`; invalid payload returned `422` with field errors.
-- **Production single-service check:** after `npm run build`, Express with `NODE_ENV=production` served the SPA, static assets, resume PDF, manifest, SPA fallback, strict CSP, and same-origin `POST /api/contact` → `201` with **zero console/CSP errors** and **no failed requests**.
-- **Functional browser QA (Playwright + local Chrome):** **76/76 checks passed**, including:
-  - theme toggle + `localStorage` persistence across reloads;
-  - scroll-spy highlighting for every section (Achievements maps to Journey);
-  - skill category filters and Core CS panel retention;
-  - project index modal open/focus trap/`Escape`/focus restore/scroll lock;
-  - mobile menu focus trap, `Escape`, link-close, scroll lock, and focus restore;
-  - pending link buttons show honest toasts; resume link returns `200 application/pdf`;
-  - contact client validation, loading state, real `201` success, injected network failure and HTTP 500 error paths (never fake success), form-state preservation, floating back-to-top;
-  - reduced-motion mode skips the 3D canvas, uses the static fallback, and dismisses the loader quickly; no-WebGL fallback works without errors.
-- **Accessibility audit (axe-core):** **0 violations** on production desktop dark, desktop light, project modal open, and mobile menu open states.
-- **Responsive visual QA:** screenshots reviewed at **1440, 1024, 768, and 375 px** in dark/light as appropriate; zero horizontal overflow at every tested width; 3D canvas active on eligible desktop widths and static fallback on smaller/reduced-motion/no-WebGL cases.
-- **Placeholder resume:** one-page A4 PDF generated and visually checked; clearly marked "PLACEHOLDER RESUME".
+- **Build:** `npm run build` succeeds — 3,279 modules; production output: `index.html` 5.13 kB, CSS 138.69 kB, main JS 525.80 kB, lazy `HeroScene` chunk 942.08 kB (loaded only when 3D is eligible).
+- **Backend tests:** `npm test` — **9/9 passed** with an in-memory MongoDB: health check, valid sanitized message storage, 422 field errors, missing fields rejected, max-length enforcement, malformed JSON 400, oversized payload 413, JSON 404 for unknown API routes, CORS allowed/omitted origins. Backend source, API routes, database configuration and environment variables were not modified.
+- **Live API checks (previous round, unchanged backend):** `GET /api/health` returned `200` with `"database":"connected"`; `POST /api/contact` returned `201` with a stored id and `"emailNotification":"skipped"`; invalid payload returned `422` with field errors.
+- **Production single-service check (previous round, unchanged backend):** after `npm run build`, Express with `NODE_ENV=production` served the SPA, static assets, resume PDF, manifest, SPA fallback, strict CSP, and same-origin `POST /api/contact` → `201` with **zero console/CSP errors** and **no failed requests**.
+- **Enhanced functional browser QA (Playwright + local Chrome):** **88/88 checks passed**, including:
+  - hero uses the exact requested Software Developer introduction and positions Software Developer first;
+  - GitHub links open in a new tab with `rel="noopener noreferrer"` in Hero, Contact, Footer and Achievements; LinkedIn/email/mobile/LeetCode stay honest pending buttons while placeholders remain;
+  - About highlights are Full Stack Development + Data Science (all seven requested tags) + Problem Solving, with icons;
+  - Skills filters and cards match the five requested categories and item lists exactly; Postman is removed and Jupyter Notebook / JupyterLab is present; filtering and Core CS panel work;
+  - four project cards render in the requested order with the exact technology tags, custom visuals (including a new Sleep / Face Detection mockup), honest planned labels for TRAVST, and the Stock Prediction disclaimer;
+  - all 8 project GitHub/Live buttons remain honest pending buttons until real URLs are added; "View All Projects" is a real external link to `https://github.com/123rajvir123?tab=repositories`;
+  - Achievements renders LeetCode & DSA (pending link), GitHub Contributions (real profile link) and the Certifications panel with its honest empty state; `certificates` starts empty;
+  - Contact lists Email, Mobile, LinkedIn, GitHub, Location; link helpers accept real email/phone/URLs and reject bracket placeholders, generating `mailto:` / `tel:` links;
+  - theme toggle works, light theme renders all new panels, zero unexpected console/page errors on desktop/mobile;
+  - zero horizontal overflow and no clipped cards at 1440, 1024, 768 and 375 px;
+  - reduced-motion mode uses the static fallback (showing `"Software Developer"`), dismisses the loader quickly, and throws no errors.
+- **Certifications component behaviour check (with temporary QA-only entries, reverted afterwards):** image certificate renders thumbnail + metadata, click-to-enlarge preview modal opens with focus trap/Escape/focus restore and body scroll lock; PDF certificate renders a real new-tab `View Certificate` link; credential link opens safely in a new tab; light theme renders correctly. `certificates.js` was restored to its empty array.
+- **Accessibility audit (axe-core):** **0 violations** on enhanced desktop dark, desktop light, Certifications panel in light theme, and mobile menu open states. The `.eyebrow` text token was switched to `--accent-2-text` to fix a light-theme contrast finding surfaced during the full-page scan.
+- **Responsive visual QA:** screenshots reviewed at **1440, 1024, 768, and 375 px** across hero, about, skills, projects, achievements/certifications and contact; light/dark themes verified; `og-image.png` regenerated with the Software Developer | MERN Stack & Python positioning.
+- **Placeholder resume:** one-page A4 PDF remains clearly marked "PLACEHOLDER RESUME" and is still downloadable.
 
 > Note: the repository ships the backend test suite. The Playwright/axe scripts used for the visual and interaction QA above were run from a temporary tooling directory and are not part of the app dependencies or source tree.
 
@@ -409,3 +453,4 @@ The following was executed against the final codebase on **2026-12-20**:
 ## License / content
 
 Personal portfolio project for **Rajvir Kaur**. All personal content belongs to its owner. Replace all placeholders with verified information before public launch.
+

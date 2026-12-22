@@ -102,7 +102,7 @@ const CODE_LINES = [
   [
     ['  role', 'prop'],
     [': ', 'punct'],
-    ['"MERN Stack Developer"', 'str'],
+    ['"Software Developer"', 'str'],
     [',', 'punct'],
   ],
   [
@@ -123,7 +123,7 @@ const CODE_LINES = [
     ['[', 'punct'],
     ['"Python"', 'str'],
     [', ', 'punct'],
-    ['"Generative AI"', 'str'],
+    ['"Data Science"', 'str'],
     [']', 'punct'],
     [',', 'punct'],
   ],
@@ -790,3 +790,4 @@ export default function HeroScene({ theme = 'dark' }) {
     </Canvas>
   );
 }
+

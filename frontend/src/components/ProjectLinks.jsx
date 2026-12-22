@@ -12,7 +12,7 @@ export function ProjectLink({ project, kind, className = '' }) {
   const { addToast } = useToast();
   const isGithub = kind === 'github';
   const url = isGithub ? project.githubUrl : project.liveUrl;
-  const label = isGithub ? 'GitHub' : 'Live Demo';
+  const label = isGithub ? 'GitHub Repository' : 'Live Demo';
   const baseClass = isGithub ? 'btn--secondary' : 'btn--primary';
 
   if (hasUrl(url)) {
@@ -77,3 +77,4 @@ export default function ProjectLinks({ project, className = '' }) {
     </div>
   );
 }
+

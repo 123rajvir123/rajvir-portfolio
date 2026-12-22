@@ -243,13 +243,8 @@
     margin-top: auto;
   }
 
-  .skill-list--frontend,
-  .skill-list--programming-ai {
+  .skill-list--fullstack {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .skill-list--tools {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .skill-list--filtered {
@@ -525,10 +520,6 @@
   }
 
   @media (max-width: 1279px) {
-    .skill-list--tools {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .skill-list--filtered {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -575,11 +566,7 @@
     }
 
     .skill-list,
-    .skill-list--frontend,
-    .skill-list--backend,
-    .skill-list--database,
-    .skill-list--programming-ai,
-    .skill-list--tools,
+    .skill-list--fullstack,
     .skill-list--filtered {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -593,3 +580,4 @@
     }
   }
 }
+

@@ -1,8 +1,9 @@
 /**
- * Featured projects.
+ * Featured projects, in display order.
  *
  * Add verified URLs to `githubUrl` / `liveUrl` when they exist.
  * Empty URLs render as clearly labelled "pending" buttons and never as fake links.
+ * Only add a `liveUrl` when the project is genuinely deployed.
  */
 export const projects = [
   {
@@ -14,7 +15,7 @@ export const projects = [
     status: 'completed',
     statusLabel: 'Completed Project',
     description:
-      'A full-stack AI chatbot application with weather integration, allowing users to interact with an AI assistant and access weather information.',
+      'An AI-powered chatbot that combines natural AI conversation with real-time weather retrieval, built on the MERN stack.',
     technologies: [
       'React.js',
       'JavaScript',
@@ -26,13 +27,11 @@ export const projects = [
     ],
     features: [
       'AI-powered conversations',
-      'Weather information integration',
-      'User authentication',
-      'Chat history',
-      'Responsive interface',
+      'Real-time weather information',
+      'Weather retrieval inside chat',
     ],
-    githubUrl: '', // e.g. "https://github.com/your-username/ai-chatbot-weather"
-    liveUrl: '', // e.g. "https://your-chatbot-demo.vercel.app"
+    githubUrl: 'https://github.com/123rajvir123/AIchatbot-and-weather-app', 
+    liveUrl: '', // Add only when a real deployment exists
     preview: 'chatbot',
     disclaimer: '',
   },
@@ -41,50 +40,61 @@ export const projects = [
     number: '02',
     title: 'Stock Prediction Dashboard',
     shortTitle: 'Stock Dashboard',
-    category: 'Machine Learning · Data Visualization',
+    category: 'Data Science · Machine Learning',
     status: 'completed',
     statusLabel: 'Completed Project',
     description:
-      'A stock market dashboard that uses historical stock data and machine learning to predict potential stock price movements.',
-    technologies: [
-      'Python',
-      'Flask',
-      'Pandas',
-      'NumPy',
-      'Scikit-learn',
-      'yfinance',
-      'Chart.js',
-    ],
+      'A data-driven dashboard that analyses historical stock data and uses machine learning to predict potential price movements, paired with clear market-trend visualizations.',
+    technologies: ['Python', 'Flask', 'Pandas', 'NumPy', 'Scikit-learn', 'Chart.js'],
     features: [
-      'Historical stock data visualization',
-      'Machine learning-based price prediction',
-      'Interactive stock charts',
-      'Market news section',
-      'Stock selection functionality',
+      'Historical stock data analysis',
+      'Machine learning price predictions',
+      'Market trend visualization',
+      'Interactive Chart.js charts',
     ],
-    githubUrl: '', // e.g. "https://github.com/your-username/stock-prediction-dashboard"
-    liveUrl: '', // e.g. "https://your-stock-dashboard-demo.onrender.com"
+    githubUrl: 'https://github.com/123rajvir123/stockai-dashboard', 
+    liveUrl: 'https://stockai-dashboard-six.vercel.app/', 
     preview: 'stock',
     disclaimer:
       'Predictions are experimental and for educational purposes only. They are not financial advice.',
   },
   {
-    id: 'travst-ewaste',
+    id: 'sleep-face-detection',
     number: '03',
-    title: 'TRAVST – Smart E-Waste Management Platform',
+    title: 'Sleep / Face Detection',
+    shortTitle: 'Sleep Detection',
+    category: 'Computer Vision · Python',
+    status: 'completed',
+    statusLabel: 'Completed Project',
+    description:
+      'A Python and OpenCV application that detects facial and eye-related patterns to support sleepiness monitoring.',
+    technologies: ['Python', 'Computer Vision', 'OpenCV'],
+    features: [
+      'Facial pattern detection',
+      'Eye-related pattern analysis',
+      'Sleepiness monitoring',
+    ],
+    githubUrl: 'https://github.com/123rajvir123/sleep',
+    liveUrl: '', // Add only when a real deployment exists
+    preview: 'sleep',
+    disclaimer: '',
+  },
+  {
+    id: 'travst-ewaste',
+    number: '04',
+    title: 'TRAVST – E-Waste Management Platform',
     shortTitle: 'TRAVST',
-    category: 'Sustainability · AI/ML Concept',
+    category: 'Sustainability · AI Platform',
     status: 'in-progress',
     statusLabel: 'Work in Progress',
     description:
-      'An intelligent e-waste management concept designed to encourage recycling, repairing, and reusing electronic devices.',
-    technologies: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'Python', 'AI/ML'],
+      'An AI-powered e-waste management platform that identifies electronic waste and promotes repair, reuse, recycling, and responsible disposal.',
+    technologies: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'Python', 'AI'],
     features: [
       'AI-based e-waste identification',
-      'Repairability and recyclability assessment',
-      'E-waste marketplace',
-      'Recycling center discovery',
-      'Reward-based participation',
+      'Repair and reuse guidance',
+      'Recycling support',
+      'Responsible disposal guidance',
     ],
     plannedNote:
       'TRAVST is currently a concept in development. Every module listed here is planned — none are presented as implemented or live.',
@@ -95,5 +105,6 @@ export const projects = [
   },
 ];
 
-/** Optional external archive link, e.g. a GitHub repositories tab. Leave empty to use the built-in project index. */
-export const allProjectsUrl = '';
+/** External archive opened by "View All Projects". */
+export const allProjectsUrl = 'https://github.com/123rajvir123?tab=repositories';
+

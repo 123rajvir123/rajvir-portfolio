@@ -4,12 +4,12 @@ import {
   Clock,
   CloudRain,
   CloudSun,
-  Gift,
+  Eye,
   MapPinned,
   Recycle,
+  ScanFace,
   ScanSearch,
   Sparkles,
-  Store,
   TriangleAlert,
   Wrench,
 } from 'lucide-react';
@@ -21,6 +21,10 @@ const PREVIEW_META = {
   },
   stock: {
     url: 'stock-dashboard / forecast',
+    tag: 'Illustrative preview',
+  },
+  sleep: {
+    url: 'sleep-face-detection / vision',
     tag: 'Illustrative preview',
   },
   travst: {
@@ -259,7 +263,7 @@ function StockMockup() {
           <div className="pv-mini-card">
             <span className="pv-mini-card__label">Input</span>
             <strong>Historical data</strong>
-            <small>via yfinance</small>
+            <small>Stock price history</small>
           </div>
           <div className="pv-mini-card pv-mini-card--warn">
             <TriangleAlert size="1.15em" aria-hidden="true" />
@@ -277,10 +281,9 @@ function StockMockup() {
 
 const TRAVST_MODULES = [
   { icon: ScanSearch, title: 'AI e-waste identification', detail: 'Scan & classify devices' },
-  { icon: Wrench, title: 'Repairability & recyclability', detail: 'Smart assessment' },
-  { icon: Store, title: 'E-waste marketplace', detail: 'Repair, reuse, resell' },
+  { icon: Wrench, title: 'Repair & reuse guidance', detail: 'Extend device life' },
+  { icon: Recycle, title: 'Recycling & disposal', detail: 'Responsible disposal paths' },
   { icon: MapPinned, title: 'Recycling center discovery', detail: 'Find nearby centers' },
-  { icon: Gift, title: 'Reward-based participation', detail: 'Points for responsible disposal' },
 ];
 
 function TravstMockup() {
@@ -316,10 +319,10 @@ function TravstMockup() {
             <Wrench size="1.05em" />
           </span>
           <span className="pv-loop__node pv-loop__node--3">
-            <Store size="1.05em" />
+            <Recycle size="1.05em" />
           </span>
           <span className="pv-loop__node pv-loop__node--4">
-            <Gift size="1.05em" />
+            <MapPinned size="1.05em" />
           </span>
         </div>
 
@@ -342,9 +345,177 @@ function TravstMockup() {
   );
 }
 
+function SleepMockup() {
+  return (
+    <div className="pv-app pv-sleep">
+      <div className="pv-sleep__head">
+        <div>
+          <span className="pv-eyebrow">Computer vision monitor</span>
+          <div className="pv-sleep__title">
+            Sleep / Face Detection <span>OpenCV</span>
+          </div>
+        </div>
+        <span className="pv-concept-tag pv-sleep__live">
+          <i className="pv-live-dot" aria-hidden="true" />
+          Monitoring
+        </span>
+      </div>
+
+      <div className="pv-sleep__grid">
+        <div className="pv-sleep__cam">
+          <svg
+            className="pv-sleep__svg"
+            viewBox="0 0 260 150"
+            role="presentation"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="pv-face-glow" cx="50%" cy="48%" r="55%">
+                <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            <rect x="0" y="0" width="260" height="150" fill="url(#pv-face-glow)" />
+
+            <g stroke="rgba(148, 163, 184, 0.16)" strokeWidth="0.8">
+              <line x1="0" y1="50" x2="260" y2="50" />
+              <line x1="0" y1="100" x2="260" y2="100" />
+              <line x1="65" y1="0" x2="65" y2="150" />
+              <line x1="130" y1="0" x2="130" y2="150" />
+              <line x1="195" y1="0" x2="195" y2="150" />
+            </g>
+
+            <g
+              fill="none"
+              stroke="#7DD3FC"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M92 48 V36 H104" />
+              <path d="M156 36 H168 V48" />
+              <path d="M168 112 V124 H156" />
+              <path d="M104 124 H92 V112" />
+            </g>
+
+            <ellipse
+              cx="130"
+              cy="78"
+              rx="35"
+              ry="45"
+              fill="rgba(56, 189, 248, 0.06)"
+              stroke="rgba(125, 211, 252, 0.65)"
+              strokeWidth="1.5"
+            />
+
+            <g fill="none" stroke="#93C5FD" strokeWidth="1.8" strokeLinecap="round">
+              <path d="M111 65 Q118 61 125 64" />
+              <path d="M135 64 Q142 61 149 65" />
+            </g>
+
+            <g>
+              <ellipse
+                cx="118"
+                cy="75"
+                rx="7.4"
+                ry="4.2"
+                fill="#0B1022"
+                stroke="#F9A8D4"
+                strokeWidth="1.6"
+              />
+              <ellipse
+                cx="142"
+                cy="75"
+                rx="7.4"
+                ry="4.2"
+                fill="#0B1022"
+                stroke="#F9A8D4"
+                strokeWidth="1.6"
+              />
+              <circle cx="118" cy="75" r="1.9" fill="#F9A8D4" />
+              <circle cx="142" cy="75" r="1.9" fill="#F9A8D4" />
+              <path
+                d="M105 68 L105 82 M155 68 L155 82"
+                stroke="rgba(249, 168, 212, 0.5)"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+              />
+            </g>
+
+            <path
+              d="M130 80 Q127 89 131 91"
+              fill="none"
+              stroke="rgba(147, 197, 253, 0.75)"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M120 101 Q130 106 140 101"
+              fill="none"
+              stroke="#93C5FD"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          <span className="pv-sleep__scan" aria-hidden="true" />
+
+          <div className="pv-sleep__cam-chip">
+            <ScanFace size="1em" aria-hidden="true" />
+            Face region
+          </div>
+          <div className="pv-sleep__cam-foot" aria-hidden="true">
+            <span>
+              <i />
+              Camera preview
+            </span>
+            <span>Illustrative</span>
+          </div>
+        </div>
+
+        <div className="pv-sleep__side">
+          <div className="pv-sleep__metric">
+            <span className="pv-sleep__metric-label">Eye state</span>
+            <strong>
+              <Eye size="1em" aria-hidden="true" />
+              Open
+            </strong>
+            <small>Eye region tracked</small>
+          </div>
+
+          <div className="pv-sleep__metric">
+            <span className="pv-sleep__metric-label">Face detection</span>
+            <strong className="is-accent">
+              <ScanFace size="1em" aria-hidden="true" />
+              Detected
+            </strong>
+            <small>Facial landmarks mapped</small>
+          </div>
+
+          <div className="pv-sleep__signal" aria-hidden="true">
+            <span className="pv-sleep__signal-label">Monitoring</span>
+            <div className="pv-sleep__bars">
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const MOCKUPS = {
   chatbot: ChatbotMockup,
   stock: StockMockup,
+  sleep: SleepMockup,
   travst: TravstMockup,
 };
 
@@ -375,3 +546,4 @@ export default function ProjectVisual({ type }) {
     </div>
   );
 }
+

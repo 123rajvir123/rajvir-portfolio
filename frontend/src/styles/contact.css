@@ -120,6 +120,18 @@
     color: var(--accent);
   }
 
+  .contact-channel--phone .contact-channel__icon {
+    border-color: rgba(52, 211, 153, 0.26);
+    background: rgba(52, 211, 153, 0.1);
+    color: #34d399;
+  }
+
+  [data-theme='light'] .contact-channel--phone .contact-channel__icon {
+    border-color: rgba(5, 150, 105, 0.25);
+    background: rgba(5, 150, 105, 0.08);
+    color: #047857;
+  }
+
   .contact-channel--linkedin .contact-channel__icon {
     border-color: rgba(var(--accent-2-rgb), 0.24);
     background: rgba(var(--accent-2-rgb), 0.1);
@@ -690,6 +702,10 @@
     .contact-channels {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .contact-channel--location {
+      grid-column: 1 / -1;
+    }
   }
 
   @media (max-width: 639px) {
@@ -735,3 +751,4 @@
     }
   }
 }
+

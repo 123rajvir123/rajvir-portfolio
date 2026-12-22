@@ -32,7 +32,7 @@ const FALLBACK_LINES = [
   [
     { text: '  role', className: 'hf-syn-blue' },
     { text: ': ' },
-    { text: '"MERN Stack Developer"', className: 'hf-syn-green' },
+    { text: '"Software Developer"', className: 'hf-syn-green' },
     { text: ',' },
   ],
   [
@@ -139,3 +139,4 @@ export default function HeroFallback() {
     </div>
   );
 }
+

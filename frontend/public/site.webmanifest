@@ -1,7 +1,7 @@
 {
   "name": "Rajvir Kaur — Developer Portfolio",
   "short_name": "Rajvir Kaur",
-  "description": "MERN Stack Developer & AI Enthusiast — portfolio of Rajvir Kaur.",
+  "description": "Software Developer | MERN Stack & Python — portfolio of Rajvir Kaur.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#090B16",
@@ -15,3 +15,4 @@
     }
   ]
 }
+

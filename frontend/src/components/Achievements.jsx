@@ -1,29 +1,89 @@
-import {
-  ArrowUpRight,
-  Award,
-  BookOpen,
-  CircleCheck,
-  Clock,
-  Code2,
-  Plus,
-  Rocket,
-  Sparkles,
-} from 'lucide-react';
+import { ArrowUpRight, Code2 } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa6';
 import SectionHeading from './SectionHeading.jsx';
 import Reveal from './Reveal.jsx';
+import Certifications from './Certifications.jsx';
 import { portfolio } from '../data/portfolio.js';
-import { hasUrl } from '../utils/links.js';
+import { useToast } from '../context/ToastContext.jsx';
+import { hasUrl, notifyNotConfigured } from '../utils/links.js';
 
-const ICONS = {
-  code: Code2,
-  github: FaGithub,
-  book: BookOpen,
-  rocket: Rocket,
-  award: Award,
-};
+function ProfileAchievementCard({
+  index,
+  icon: Icon,
+  iconSize = 20,
+  item,
+  link,
+  linkLabel,
+  linkIcon: LinkIcon,
+  toastLabel,
+  delay = 0,
+}) {
+  const { addToast } = useToast();
+  const configured = hasUrl(link);
+
+  return (
+    <Reveal className="achievement-wrap" delay={delay} y={26} amount={0.15}>
+      <article className="achievement-card glass-panel">
+        <div className="achievement-card__top">
+          <span className="achievement-card__icon">
+            <Icon size={iconSize} aria-hidden="true" />
+          </span>
+          <span className="achievement-card__index">
+            {String(index).padStart(2, '0')} / 03
+          </span>
+        </div>
+
+        <span className="achievement-card__kicker">{item.kicker}</span>
+        <h3>{item.title}</h3>
+        <p className="achievement-card__desc">{item.description}</p>
+
+        {item.tags?.length ? (
+          <ul className="achievement-tags" aria-label={`${item.title} focus areas`}>
+            {item.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        ) : null}
+
+        <div className="achievement-card__actions">
+          {configured ? (
+            <a
+              href={link.trim()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--primary btn--sm achievement-card__cta"
+              aria-label={`${linkLabel} (opens in a new tab)`}
+            >
+              <LinkIcon size={15} aria-hidden="true" />
+              {linkLabel}
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          ) : (
+            <button
+              type="button"
+              className="btn btn--secondary btn--pending btn--sm achievement-card__cta"
+              onClick={() => notifyNotConfigured(addToast, toastLabel)}
+              title="Add this profile URL in src/data/portfolio.js"
+            >
+              <LinkIcon size={15} aria-hidden="true" />
+              {linkLabel}
+              <span className="btn__pending-tag">Link pending</span>
+              <span className="sr-only">
+                {' '}
+                — not configured yet. Activate to learn where to add the link.
+              </span>
+            </button>
+          )}
+        </div>
+      </article>
+    </Reveal>
+  );
+}
 
 export default function Achievements() {
+  const { leetcode, github } = portfolio.achievements;
+  const { contactDetails } = portfolio;
+
   return (
     <section
       id="achievements"
@@ -41,104 +101,38 @@ export default function Achievements() {
               <span className="text-gradient">honest and verifiable.</span>
             </>
           }
-          description="Only real, verified numbers appear here. Cards marked as awaiting data stay as open slots until genuine proof — coding profiles, certificates, or contributions — is added."
+          description="Three clear categories — coding practice, open-source contributions, and verified certifications. Only real profiles and genuine credentials are shown; nothing is invented."
         />
 
         <div className="achievements-grid">
-          {portfolio.achievements.map((item, index) => {
-            const Icon = ICONS[item.icon] || Sparkles;
-            const hasValue = Boolean(item.value?.trim());
-            const hasLink = hasUrl(item.link);
+          <ProfileAchievementCard
+            index={1}
+            icon={Code2}
+            item={leetcode}
+            link={contactDetails.leetcode}
+            linkLabel={leetcode.linkLabel}
+            linkIcon={Code2}
+            toastLabel="LeetCode profile"
+          />
 
-            return (
-              <Reveal
-                key={item.id}
-                className="achievement-wrap"
-                delay={index * 0.07}
-                y={26}
-                amount={0.15}
-              >
-                <article
-                  className={`achievement-card glass-panel ${hasValue ? '' : 'achievement-card--pending'}`}
-                >
-                  <div className="achievement-card__top">
-                    <span className="achievement-card__icon">
-                      <Icon size={item.icon === 'github' ? 19 : 20} aria-hidden="true" />
-                    </span>
-                    <span className="achievement-card__index">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                  </div>
-
-                  <h3>{item.title}</h3>
-                  <p className="achievement-card__desc">{item.description}</p>
-
-                  <div className="achievement-card__metric">
-                    <strong className={hasValue ? '' : 'is-empty'}>
-                      {hasValue ? item.value : '—'}
-                    </strong>
-                    <span>{item.valueLabel}</span>
-                  </div>
-
-                  <p className="achievement-card__note">{item.note}</p>
-
-                  {hasLink ? (
-                    <a
-                      href={item.link.trim()}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="achievement-card__link"
-                      aria-label={`${item.linkLabel || item.title} (opens in a new tab)`}
-                    >
-                      {item.linkLabel || 'View profile'}
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </a>
-                  ) : hasValue ? (
-                    <span className="achievement-card__source">
-                      <CircleCheck size={13} aria-hidden="true" />
-                      Current count
-                    </span>
-                  ) : (
-                    <span className="achievement-card__pending">
-                      <Clock size={13} aria-hidden="true" />
-                      Awaiting verified data
-                    </span>
-                  )}
-                </article>
-              </Reveal>
-            );
-          })}
+          <ProfileAchievementCard
+            index={2}
+            icon={FaGithub}
+            iconSize={19}
+            item={github}
+            link={contactDetails.github}
+            linkLabel={github.linkLabel}
+            linkIcon={FaGithub}
+            toastLabel="GitHub profile"
+            delay={0.07}
+          />
         </div>
 
-        <Reveal className="achievements-future glass-panel" y={26}>
-          <div className="achievements-future__head">
-            <span className="eyebrow">
-              <Sparkles size={13} aria-hidden="true" />
-              Growing archive
-            </span>
-            <h3>Future additions</h3>
-            <p>
-              Clearly labelled slots for milestones that are not available yet. Each one will be
-              filled with real, verifiable details — never invented examples.
-            </p>
-          </div>
-
-          <ul className="achievements-future__grid">
-            {portfolio.futureAdditions.map((slot) => (
-              <li key={slot.title} className="future-slot">
-                <div className="future-slot__top">
-                  <span className="future-slot__icon" aria-hidden="true">
-                    <Plus size={15} strokeWidth={2.2} />
-                  </span>
-                  <span className="future-slot__tag">Open slot</span>
-                </div>
-                <h4>{slot.title}</h4>
-                <p>{slot.description}</p>
-              </li>
-            ))}
-          </ul>
+        <Reveal className="certifications-wrap" delay={0.12} y={26} amount={0.1}>
+          <Certifications />
         </Reveal>
       </div>
     </section>
   );
 }
+
